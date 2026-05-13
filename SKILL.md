@@ -65,7 +65,7 @@ These roles create useful tension: downside vs upside, rethink everything vs do 
 - Read `references/peer-review.md` before spawning peer reviewers.
 - Read `references/synthesis.md` before final synthesis.
 - Read `references/artifacts.md` before generating report/transcript, unless using `scripts/build_artifacts.py` directly.
-- Read `references/orchestration.md` when a dedicated moderator agent such as The Gray Council runs the skill.
+- Read `references/orchestration.md` when a dedicated council controller such as The Gray Council runs the skill.
 - Read `references/examples.md` only when examples would improve framing or output style.
 
 ## Context Enrichment

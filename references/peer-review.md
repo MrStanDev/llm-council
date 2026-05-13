@@ -62,4 +62,4 @@ review-5.md
 
 ## After the Fifth Review
 
-After the final expected peer review arrives, immediately continue to chairman synthesis and artifact generation. Do not stop at a status update. The next user-facing message after all reviews are complete should be the final council output unless a concrete blocker prevents synthesis.
+After the final expected peer review arrives, immediately continue to final synthesis and artifact generation. Do not stop at a status update. The next user-facing message after all reviews are complete should be the final council output unless a concrete blocker prevents synthesis.

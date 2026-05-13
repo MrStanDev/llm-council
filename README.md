@@ -1,52 +1,66 @@
 # LLM Council for OpenClaw
 
-An OpenClaw AgentSkill for running important questions, ideas, tradeoffs, and decisions through a structured council of AI advisors.
+OpenClaw AgentSkill for pressure-testing important decisions with independent advisors, anonymous peer review, and a final chairman verdict.
 
-This skill is based on Andrej Karpathy's LLM Council methodology: multiple independent model/advisor responses, anonymous peer review, and a final chairman synthesis. This version adapts that pattern for **OpenClaw**, using OpenClaw sub-agents, run-state files, deterministic artifact scripts, and shareable council reports.
+Built by **Stan Sotnik** of **MrStan.dev**.
 
-## What It Does
+Based on **Andrej Karpathy’s LLM Council methodology**, adapted for **OpenClaw** with sub-agent orchestration, run-state files, deterministic artifact scripts, and shareable reports.
 
-The skill convenes five independent advisor perspectives:
+## Creator
 
-- **Contrarian** — finds risks, failure modes, and bad assumptions.
-- **First Principles Thinker** — reframes the question from fundamentals.
-- **Expansionist** — finds upside, leverage, and adjacent opportunity.
-- **Outsider** — catches unclear framing and insider blind spots.
-- **Executor** — turns the decision into practical next actions.
+**Stan Sotnik / MrStan.dev**
 
-Then it runs anonymous peer review across the advisor outputs and produces a final council verdict.
+- Website: <https://mrstan.dev>
+- TikTok: <https://www.tiktok.com/@mrstan.dev>
+- Instagram: <https://www.instagram.com/mrstandev/>
+- LinkedIn: <https://www.linkedin.com/in/stansotnik/>
+- YouTube: <https://www.youtube.com/channel/UCmp3Hl26m-0G0tRtwuXqrdQ>
+- X: <https://x.com/MrStanDev>
 
-## When To Use It
+MrStan.dev focuses on practical AI, automation, business systems, and implementation-first guidance.
 
-Use this for decisions where multiple perspectives materially improve judgment:
+## What The Skill Does
+
+The skill convenes five advisor perspectives:
+
+- **Contrarian**: finds risks, failure modes, and weak assumptions.
+- **First Principles Thinker**: reframes the question from fundamentals.
+- **Expansionist**: finds upside, leverage, and adjacent opportunity.
+- **Outsider**: catches unclear framing and insider blind spots.
+- **Executor**: turns the decision into practical next actions.
+
+After the advisor round, the skill anonymizes the responses, runs five peer reviewers, and produces a chairman synthesis.
+
+## Use Cases
+
+Use it for decisions where one answer is too fragile:
 
 - Business strategy
 - Product direction
-- Pricing decisions
-- Positioning choices
+- Pricing
+- Positioning
 - Risky pivots
 - High-stakes tradeoffs
 - “Should I do X or Y?” decisions
 - Ideas that need pressure-testing
 
-Do **not** use it for simple factual lookups, summaries, trivial yes/no questions, or ordinary content generation.
+Skip it for factual lookups, summaries, trivial yes/no questions, and ordinary content generation.
 
 ## OpenClaw Features
 
-This package is OpenClaw-native:
-
-- Uses `sessions_spawn`-style sub-agent orchestration.
-- Supports full advisor and peer-review workflow.
-- Saves council state to run folders.
-- Generates HTML reports and Markdown transcripts.
-- Includes validation scripts so incomplete runs are caught.
-- Includes moderator guidance for dedicated agents like **The Gray Council**.
+- Uses OpenClaw sub-agents for advisor and reviewer rounds.
+- Saves each council run to a folder.
+- Randomizes advisor outputs before peer review.
+- Builds HTML reports and Markdown transcripts.
+- Validates required files and verdict sections before delivery.
+- Includes moderator guidance for dedicated agents such as **The Gray Council**.
 
 ## Package Structure
 
 ```text
 llm-council/
 ├── SKILL.md
+├── README.md
 ├── references/
 │   ├── advisors.md
 │   ├── artifacts.md
@@ -63,17 +77,17 @@ llm-council/
 
 ## Workflow
 
-1. Frame the user’s decision neutrally.
+1. Frame the decision.
 2. Create a council run folder.
-3. Spawn five advisors independently.
+3. Spawn five advisors in parallel.
 4. Save advisor outputs.
 5. Anonymize responses A–E.
-6. Spawn five peer reviewers.
+6. Spawn five peer reviewers in parallel.
 7. Save peer reviews.
-8. Immediately synthesize the final verdict after the fifth peer review.
-9. Build report/transcript artifacts.
+8. Synthesize the chairman verdict after the fifth peer review.
+9. Build report and transcript artifacts.
 10. Validate the run.
-11. Deliver the final result.
+11. Deliver the result.
 
 ## Scripts
 
@@ -106,15 +120,13 @@ python3 scripts/build_artifacts.py council-runs/<run-folder> --title "My Council
 
 ### `scripts/validate_council_run.py`
 
-Checks that required advisor outputs, peer reviews, verdict sections, and artifacts exist.
+Checks required advisor outputs, peer reviews, verdict sections, and artifacts.
 
 ```bash
 python3 scripts/validate_council_run.py council-runs/<run-folder>
 ```
 
-## Final Verdict Format
-
-The chairman synthesis always uses this structure:
+## Verdict Format
 
 ```markdown
 ## Where the Council Agrees
@@ -130,20 +142,18 @@ The chairman synthesis always uses this structure:
 
 ## Packaging
 
-From the parent directory, package with OpenClaw’s skill packaging script:
+From the parent directory:
 
 ```bash
 python3 ~/.npm-global/lib/node_modules/openclaw/skills/skill-creator/scripts/package_skill.py ./llm-council ./dist
 ```
 
-The packaged file will be:
+Output:
 
 ```text
 dist/llm-council.skill
 ```
 
-## Notes
+## Principle
 
-This skill is designed for OpenClaw, but the council pattern can be adapted to other agent runtimes that support parallel sub-agents or independent model calls.
-
-The core principle is simple: independent advisors first, anonymous peer review second, decisive synthesis last.
+Independent advisors first. Anonymous peer review second. Decisive synthesis last.

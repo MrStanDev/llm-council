@@ -2,18 +2,17 @@
 
 OpenClaw AgentSkill for pressure-testing important decisions with independent advisors, anonymous peer review, and a final synthesis.
 
-Built by **Stan Sotnik** of **MrStan.dev**.
+Built by **MrStan.dev**.
 
 Based on **Andrej Karpathy’s LLM Council methodology**, adapted for **OpenClaw** with sub-agent orchestration, run-state files, deterministic artifact scripts, and shareable reports.
 
 ## Creator
 
-**Stan Sotnik / MrStan.dev**
+**MrStan.dev**
 
 - Website: <https://mrstan.dev>
 - TikTok: <https://www.tiktok.com/@mrstan.dev>
 - Instagram: <https://www.instagram.com/mrstandev/>
-- LinkedIn: <https://www.linkedin.com/in/stansotnik/>
 - YouTube: <https://www.youtube.com/channel/UCmp3Hl26m-0G0tRtwuXqrdQ>
 - X: <https://x.com/MrStanDev>
 

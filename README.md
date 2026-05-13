@@ -1,6 +1,6 @@
 # LLM Council for OpenClaw
 
-OpenClaw AgentSkill for pressure-testing important decisions with independent advisors, anonymous peer review, and a final chairman verdict.
+OpenClaw AgentSkill for pressure-testing important decisions with independent advisors, anonymous peer review, and a final synthesis.
 
 Built by **Stan Sotnik** of **MrStan.dev**.
 
@@ -29,7 +29,7 @@ The skill convenes five advisor perspectives:
 - **Outsider**: catches unclear framing and insider blind spots.
 - **Executor**: turns the decision into practical next actions.
 
-After the advisor round, the skill anonymizes the responses, runs five peer reviewers, and produces a chairman synthesis.
+After the advisor round, the skill anonymizes the responses, runs five peer reviewers, and produces a final synthesis.
 
 ## Use Cases
 
@@ -53,7 +53,7 @@ Skip it for factual lookups, summaries, trivial yes/no questions, and ordinary c
 - Randomizes advisor outputs before peer review.
 - Builds HTML reports and Markdown transcripts.
 - Validates required files and verdict sections before delivery.
-- Includes moderator guidance for dedicated agents such as **The Gray Council**.
+- Includes orchestration guidance for dedicated agents such as **The Gray Council**.
 
 ## Package Structure
 
@@ -64,10 +64,10 @@ llm-council/
 ├── references/
 │   ├── advisors.md
 │   ├── artifacts.md
-│   ├── chairman.md
 │   ├── examples.md
-│   ├── moderator.md
-│   └── peer-review.md
+│   ├── orchestration.md
+│   ├── peer-review.md
+│   └── synthesis.md
 └── scripts/
     ├── anonymize.py
     ├── build_artifacts.py
@@ -84,7 +84,7 @@ llm-council/
 5. Anonymize responses A–E.
 6. Spawn five peer reviewers in parallel.
 7. Save peer reviews.
-8. Synthesize the chairman verdict after the fifth peer review.
+8. Synthesize the final verdict after the fifth peer review.
 9. Build report and transcript artifacts.
 10. Validate the run.
 11. Deliver the result.

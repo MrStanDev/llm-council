@@ -31,9 +31,11 @@ def main():
     warnings = []
     if not run.exists():
         errors.append(f"run_dir does not exist: {run}")
-    for name in ["original-question.md", "framed-question.md", "chairman-verdict.md"]:
+    for name in ["original-question.md", "framed-question.md"]:
         if not nonempty(run / name):
             errors.append(f"missing or empty {name}")
+    if not (nonempty(run / "synthesis.md") or nonempty(run / "chairman-verdict.md")):
+        errors.append("missing or empty synthesis.md")
     missing_advisors = [name for name in ADVISOR_FILES if not nonempty(run / name)]
     if missing_advisors:
         (warnings if args.allow_partial else errors).append("missing advisor files: " + ", ".join(missing_advisors))
@@ -48,10 +50,11 @@ def main():
             json.loads((run / "anonymized.json").read_text(encoding="utf-8"))
         except Exception as e:
             errors.append(f"invalid anonymized.json: {e}")
-    verdict = (run / "chairman-verdict.md").read_text(encoding="utf-8") if (run / "chairman-verdict.md").exists() else ""
+    verdict_path = run / "synthesis.md" if (run / "synthesis.md").exists() else run / "chairman-verdict.md"
+    verdict = verdict_path.read_text(encoding="utf-8") if verdict_path.exists() else ""
     for section in REQUIRED_VERDICT_SECTIONS:
         if section not in verdict:
-            errors.append(f"chairman verdict missing section: {section}")
+            errors.append(f"synthesis missing section: {section}")
     reports = list(run.glob("council-report-*.html"))
     transcripts = list(run.glob("council-transcript-*.md"))
     if not reports:

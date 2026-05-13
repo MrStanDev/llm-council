@@ -18,7 +18,7 @@ council-runs/<timestamp-slug>/
 The report must be a single self-contained HTML file with inline CSS. It should include:
 
 1. The question at the top.
-2. The chairman's verdict prominently displayed.
+2. The final synthesis prominently displayed.
 3. An agreement/disagreement visual showing where advisors aligned or diverged.
 4. Collapsible sections for advisor responses.
 5. Collapsible section for peer reviews.
@@ -35,5 +35,5 @@ The transcript must include:
 - Advisor responses
 - Peer reviews
 - Anonymization mapping
-- Chairman synthesis
+- Final synthesis
 - Any missing/failed advisor or reviewer notes

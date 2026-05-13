@@ -1,12 +1,14 @@
-# Chairman Synthesis
+# Final Synthesis
 
-The chairman receives:
+The final synthesis step receives:
 
 - Original question
 - Framed question
 - De-anonymized advisor responses
 - Peer reviews
 - Anonymization mapping
+
+Karpathy's original council method calls this role the chairman. This OpenClaw skill calls the step **final synthesis** to avoid confusion with the moderator/orchestration role.
 
 ## Required Verdict Structure
 
@@ -18,7 +20,7 @@ The chairman receives:
 [Genuine disagreements. Present both sides. Explain why reasonable advisors disagree.]
 
 ## Blind Spots the Council Caught
-[Things that only emerged through peer review. Things individual advisors missed that others flagged.]
+[Things that emerged through peer review. Things individual advisors missed that others flagged.]
 
 ## The Recommendation
 [A clear, direct recommendation. Not "it depends." A real answer with reasoning.]
@@ -38,9 +40,8 @@ Before finalizing, check:
 - Is the first action concrete enough to do this week?
 - Are major risks, assumptions, and missing data named?
 
-The chairman can disagree with the majority if the strongest reasoning supports it.
-
+The synthesis can disagree with the majority if the strongest reasoning supports it.
 
 ## Delivery Trigger
 
-Run chairman synthesis immediately after all peer reviews are saved. Do not wait for user input between peer review and synthesis. After writing the verdict, build and validate artifacts, then deliver the recommendation and file paths/attachments in the same continuation.
+Run final synthesis immediately after all peer reviews are saved. Do not wait for user input between peer review and synthesis. After writing the verdict, build and validate artifacts, then deliver the recommendation and file paths/attachments in the same continuation.
